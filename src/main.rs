@@ -8,6 +8,38 @@
 
 use eframe::egui;
 use egui_commonmark::*;
+use std::path::PathBuf;
+use std::fs;
+
+fn get_scratchpad_path() -> PathBuf {
+    let home = std::env::var("HOME").or(std::env::var("USERPROFILE")).unwrap_or_default();
+    PathBuf::from(home).join("scratchpad.md")
+}
+
+fn load_markdown() -> String {
+    let path = get_scratchpad_path();
+    fs::read_to_string(&path).unwrap_or_else(|_| {
+        r#"# Heading
+
+text with a \
+break
+
+text with a large
+
+separator
+
+```python
+if __name__ == "__main__":
+    pass
+```"#
+        .to_owned()
+    })
+}
+
+fn save_markdown(content: &str) {
+    let path = get_scratchpad_path();
+    fs::write(&path, content).expect("Unable to write file");
+}
 
 struct App {
     cache: CommonMarkCache,
@@ -25,6 +57,8 @@ impl eframe::App for App {
                 });
             });
         });
+
+        save_markdown(&self.markdown);
     }
 }
 
@@ -50,20 +84,7 @@ fn main() -> eframe::Result {
             });
 
             Ok(Box::new(App {
-                markdown: r#"# Heading
-
-text with a \
-break
-
-text with a large
-
-separator
-
-```python
-if __name__ == "__main__":
-    pass
-```"#
-                    .to_owned(),
+                markdown: load_markdown(),
                 cache: CommonMarkCache::default(),
             }))
         }),
