@@ -4,14 +4,10 @@ version = "0.1.0"
 edition = "2021"
 
 [dependencies]
-egui_extras = { version = "0.31", default-features = false }
-egui = { version = "0.31", default-features = false }
+egui = { version = "0.31" }
 egui_commonmark = "0.20.0"
-egui_commonmark_backend = "0.20.0"
-egui_commonmark_macros = "0.20.0"
-
-# To add features to documentation
-document-features = { version = "0.2" }
-
-pulldown-cmark = { version = "0.13", default-features = false }
 eframe = "0.31.0"
+
+[package.metadata.winres]
+windows_subsystem = "windows"
+console = false
